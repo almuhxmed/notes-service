@@ -1,0 +1,12 @@
+# Grafana reads this at start: the data source exists before you open the page.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 5s         # = scrape_interval in prometheus.yml; $__rate_interval uses it
