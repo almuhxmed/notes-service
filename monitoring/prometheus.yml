@@ -1,0 +1,15 @@
+# What Prometheus scrapes, and how often.
+global:
+  scrape_interval: 5s          # 15s to 60s is usual in production; 5s makes the demo quick
+
+scrape_configs:
+  - job_name: app
+    metrics_path: /metrics
+    static_configs:
+      # In Compose a service's NAME is its hostname. Not localhost: inside the prometheus
+      # container, localhost is Prometheus itself.
+      - targets: ["app:8080"]
+
+  - job_name: prometheus       # Prometheus watches itself - handy for comparing
+    static_configs:
+      - targets: ["localhost:9090"]
