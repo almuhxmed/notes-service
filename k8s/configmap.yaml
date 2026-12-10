@@ -1,8 +1,10 @@
-# M4 starter: your settings, outside the image. Values are always text: keep the quotes.
+# Settings kept outside the image. ConfigMap values are always text, so keep the quotes.
+# The Pods read these as environment variables, so a change takes effect only when the
+# Pods are replaced.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: notes-config             # 20. the name blank 8 refers to, e.g. notes-config
+  name: notes-config
 data:
-  PORT: "8080"           # 21. the port your app listens on - the same number as blank 7
-  GREETING: "hello from k8s"           # 22. the setting from blank 9: its key, then its value
+  PORT: "8080"                   # the port the app listens on: same number as containerPort
+  GREETING: "hello from k8s"     # what GET / answers
