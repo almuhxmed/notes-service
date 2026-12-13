@@ -46,7 +46,7 @@ spec:
                   key: API_KEY
           readinessProbe:          # "should this Pod get traffic now?"
             httpGet:
-              path: /healthz
+              path: /nope
               port: http
             periodSeconds: 5
             failureThreshold: 3
