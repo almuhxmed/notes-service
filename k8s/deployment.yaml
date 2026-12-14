@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: notes
 spec:
-  replicas: 2                      # at least 2: one may fail while the other serves
+  replicas: 3                    # at least 2: one may fail while the other serves
   selector:
     matchLabels:
       app: notes                   # the label this Deployment owns
