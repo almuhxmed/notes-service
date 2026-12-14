@@ -24,7 +24,7 @@ spec:
       containers:
         - name: app
           # ghcr.io/<owner>/<project>:<full 40-character commit SHA>, never :latest
-          image: ghcr.io/almuhxmed/notes-service:87ff9f17436061db55f82a663e8f32a8b9551cb0
+          image: ghcr.io/almuhxmed/notes-service:docker buildx imagetools inspect ghcr.io/almuhxmed/notes-service:e669bfe72cf22397f4fde1b03f7c2573c28dd55e
           ports:
             - name: http
               containerPort: 8080  # the number the ConfigMap gives PORT
